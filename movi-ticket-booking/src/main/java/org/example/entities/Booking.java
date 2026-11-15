@@ -4,6 +4,7 @@ import org.example.enums.SeatStatus;
 
 import java.awt.print.Book;
 import java.util.List;
+import java.util.UUID;
 
 public class Booking {
     private final String id;
@@ -13,8 +14,8 @@ public class Booking {
     private final double paymentAmount;
     private final Payment payment;
 
-    private Booking(String id, User user, Show show, List<Seat> seatList, double paymentAmount, Payment payment) {
-        this.id = id;
+    private Booking(User user, Show show, List<Seat> seatList, double paymentAmount, Payment payment) {
+        this.id = UUID.randomUUID().toString();
         this.user = user;
         this.show = show;
         this.seatList = seatList;
@@ -36,17 +37,16 @@ public class Booking {
     public Payment getPayment() { return payment; }
 
     public static class BookingBuilder{
-        private String id;
         private User user;
         private Show show;
         private List<Seat> seatList;
         private double paymentAmount;
         private Payment payment;
 
-        public BookingBuilder setId(String id){
-            this.id= id;
-            return this;
-        }
+//        public BookingBuilder setId(String id){
+//            this.id= id;
+//            return this;
+//        }
 
         public BookingBuilder setUser(User user) {
             this.user = user;
@@ -74,7 +74,7 @@ public class Booking {
         }
 
         public Booking build(){
-            return new Booking(id, user, show, seatList, paymentAmount, payment);
+            return new Booking(user, show, seatList, paymentAmount, payment);
         }
     }
 }

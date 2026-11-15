@@ -12,12 +12,12 @@ public class Seat {
     private final SeatType seatType;
     private SeatStatus seatStatus;
 
-    public Seat(int row, int column, SeatType seatType, SeatStatus seatStatus) {
-        this.id = UUID.randomUUID().toString();
+    public Seat(String id,int row, int column, SeatType seatType) {
+        this.id = id;
         this.row = row;
         this.column = column;
         this.seatType = seatType;
-        this.seatStatus = seatStatus;
+        this.seatStatus = SeatStatus.AVAILABLE;
     }
 
     public String getId() {
